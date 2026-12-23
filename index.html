@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cartridge Seal HTS VN đã chuyển sang website htscartridgeseal.com"
+    />
+    <title>Cartridge Seal HTS VN</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: #fbfbfb;
+        color: #0b2e57;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .language-select {
+        position: absolute;
+        top: 28px;
+        right: 32px;
+        min-width: 172px;
+        height: 42px;
+        padding: 0 38px 0 12px;
+        border: 1px solid #cbd7e3;
+        border-radius: 6px;
+        background: #fff;
+        color: #0b2e57;
+        font: 16px Arial, Helvetica, sans-serif;
+        cursor: pointer;
+      }
+
+      .language-select:focus-visible {
+        outline: 3px solid rgba(0, 0, 238, 0.25);
+        outline-offset: 3px;
+      }
+
+      main {
+        width: min(748px, calc(100% - 48px));
+        margin: 0 auto;
+        padding-top: clamp(96px, 18vh, 190px);
+      }
+
+      h1 {
+        margin: 0 0 42px;
+        color: #052a68;
+        font-size: 44px;
+        line-height: 1.05;
+        letter-spacing: -1.2px;
+      }
+
+      p {
+        max-width: 700px;
+        margin: 0;
+        color: #0b2e57;
+        font-size: 24px;
+        line-height: 1.55;
+      }
+
+      .links {
+        margin-top: 34px;
+        font-size: 24px;
+        line-height: 1.5;
+      }
+
+      a {
+        color: #0000ee;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      a:focus-visible {
+        outline: 3px solid rgba(0, 0, 238, 0.25);
+        outline-offset: 3px;
+      }
+
+      .separator {
+        margin: 0 7px;
+      }
+
+      @media (max-width: 640px) {
+        .language-select {
+          top: 16px;
+          right: 20px;
+          min-width: 156px;
+          height: 38px;
+        }
+
+        main {
+          width: calc(100% - 40px);
+          padding-top: 64px;
+        }
+
+        h1 {
+          margin-bottom: 28px;
+          font-size: 34px;
+          letter-spacing: -0.6px;
+        }
+
+        p,
+        .links {
+          font-size: 18px;
+        }
+
+        .links {
+          margin-top: 24px;
+        }
+
+        .separator {
+          display: block;
+          height: 0;
+          margin: 0;
+          visibility: hidden;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <label for="language">
+      <span hidden>Chọn ngôn ngữ</span>
+      <select class="language-select" id="language" aria-label="Chọn ngôn ngữ">
+        <option value="vi">Tiếng Việt</option>
+        <option value="en-US">English (US)</option>
+        <option value="ms-BN">Bahasa Melayu (Brunei)</option>
+        <option value="ar">العربية</option>
+      </select>
+    </label>
+
+    <main aria-labelledby="page-title">
+      <h1 id="page-title">HTS Cartridgeseal VN</h1>
+      <p id="announcement">
+        Chúng tôi đã chuyển sang website mới.<br />
+        Để xem thông tin sản phẩm và liên hệ tư vấn, vui lòng truy cập:
+      </p>
+      <div class="links">
+        <a href="https://htscartridgeseal.com" rel="noopener noreferrer">
+          htscartridgeseal.com
+        </a>
+        <span class="separator" aria-hidden="true">·</span>
+        <a href="mailto:contact@htscartridgeseal.com">
+          contact@htscartridgeseal.com
+        </a>
+      </div>
+    </main>
+
+    <script>
+      const languageSelect = document.querySelector("#language");
+
+      const translations = {
+        vi: {
+          htmlLang: "vi",
+          dir: "ltr",
+          label: "Chọn ngôn ngữ",
+          announcement:
+            "Chúng tôi đã chuyển sang website mới.<br />Để xem thông tin sản phẩm và liên hệ tư vấn, vui lòng truy cập:",
+        },
+        "en-US": {
+          htmlLang: "en-US",
+          dir: "ltr",
+          label: "Select language",
+          announcement:
+            "We have moved to our new website.<br />Please visit for product information and sales enquiries:",
+        },
+        "ms-BN": {
+          htmlLang: "ms-BN",
+          dir: "ltr",
+          label: "Pilih bahasa",
+          announcement:
+            "Kami telah berpindah ke laman web baharu.<br />Sila layari untuk maklumat produk dan perundingan:",
+        },
+        ar: {
+          htmlLang: "ar",
+          dir: "rtl",
+          label: "اختر اللغة",
+          announcement:
+            "لقد انتقلنا إلى موقعنا الإلكتروني الجديد.<br />يرجى زيارته للاطلاع على معلومات المنتجات والتواصل معنا:",
+        },
+      };
+
+      function setLanguage(language) {
+        const translation = translations[language] || translations.vi;
+        document.documentElement.lang = translation.htmlLang;
+        document.documentElement.dir = translation.dir;
+        document.querySelector("#announcement").innerHTML =
+          translation.announcement;
+        languageSelect.setAttribute("aria-label", translation.label);
+        localStorage.setItem("language", language);
+      }
+
+      languageSelect.addEventListener("change", (event) => {
+        setLanguage(event.target.value);
+      });
+
+      const savedLanguage = localStorage.getItem("language");
+      if (savedLanguage && translations[savedLanguage]) {
+        languageSelect.value = savedLanguage;
+        setLanguage(savedLanguage);
+      }
+    </script>
+  </body>
+</html>
